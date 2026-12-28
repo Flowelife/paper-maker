@@ -84,7 +84,7 @@ python scripts/make_default_cover.py 成稿.docx -o assets/cover.docx
 | `figure` | `src`、`caption`、`width_cm` | 图片居中，题注在下自动编号 |
 | `table` | `header`、`rows`、`caption`、`note` | `header` 为“行数组”，如 `[["列一","列二"]]`；单元格一律居中 |
 | `list` | `items`、`ordered` | 无序用 `·`，有序用 `（1）（2）` |
-| `code` | `text`、`language` | 等宽 10.5 磅、左对齐、逐行保留 |
+| `code` | `text`、`language` | 带框文本框（四边单线边框、宽等于版心）内等宽 10.5 磅、左对齐、逐行保留 |
 | `note` | `text` | 图表说明，10.5 磅左对齐 |
 | `pagebreak` | — | 强制分页 |
 | `empty` | — | 空行 |

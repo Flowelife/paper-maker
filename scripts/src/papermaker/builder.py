@@ -402,15 +402,63 @@ class DocumentBuilder:
             self.body.append(para)
 
     def render_code(self, block: Block) -> None:
+        """Render a code block as a bordered box spanning the text width.
+
+        A single-cell table is used instead of bare paragraphs so the whole
+        block carries one continuous frame (single line on all four sides,
+        like a text box) rather than unframed lines of monospace text. The
+        row is allowed to break across pages so long listings are not forced
+        onto one page.
+        """
         lines = block.text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
         if lines and lines[-1] == "":
             lines = lines[:-1]
+        if not lines:
+            lines = [""]
+
+        table = _el(w("tbl"))
+        tblpr = SubElement(table, w("tblPr"))
+        width = SubElement(tblpr, w("tblW"))
+        width.set(w("w"), str(CONTENT_WIDTH_TWIPS))
+        width.set(w("type"), "dxa")
+        SubElement(tblpr, w("jc")).set(w("val"), "center")
+        borders = SubElement(tblpr, w("tblBorders"))
+        for side in ("top", "left", "bottom", "right"):
+            self._border(borders, side, "single", 6)
+        self._border(borders, "insideH", "none", 0)
+        self._border(borders, "insideV", "none", 0)
+        layout = SubElement(tblpr, w("tblLayout"))
+        layout.set(w("type"), "fixed")
+        cellmar = SubElement(tblpr, w("tblCellMar"))
+        for side, value in (("top", 70), ("left", 170),
+                            ("bottom", 70), ("right", 170)):
+            margin = SubElement(cellmar, w(side))
+            margin.set(w("w"), str(value))
+            margin.set(w("type"), "dxa")
+        grid = SubElement(table, w("tblGrid"))
+        SubElement(grid, w("gridCol")).set(w("w"), str(CONTENT_WIDTH_TWIPS))
+
+        row = SubElement(table, w("tr"))
+        trpr = SubElement(row, w("trPr"))
+        cant_split = SubElement(trpr, w("cantSplit"))
+        cant_split.set(w("val"), "0")
+        cell = SubElement(row, w("tc"))
+        tcpr = SubElement(cell, w("tcPr"))
+        tcw = SubElement(tcpr, w("tcW"))
+        tcw.set(w("w"), str(CONTENT_WIDTH_TWIPS))
+        tcw.set(w("type"), "dxa")
+        SubElement(tcpr, w("vAlign")).set(w("val"), "top")
         for line in lines:
             para = self.para(style="CodeBlock")
             if line:
                 para.append(self.run(line.replace("\t", "    "), size=21,
                                      ascii_font="Consolas"))
-            self.body.append(para)
+            cell.append(para)
+
+        self.body.append(table)
+        # A table must be followed by a paragraph; this also leaves the
+        # customary blank line between the box and the following text.
+        self.body.append(self.para())
 
     def render_reference(self, block: Block) -> None:
         text = block.text
