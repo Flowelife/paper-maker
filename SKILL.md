@@ -9,8 +9,9 @@ description: 由结构化 JSON（或 Markdown 初稿）生成符合课程模板�
 分节页码、目录域全部由程序写入，正文内容只描述结构。**不要手工改 Word 格式**，
 改输入后用本工具重建。
 
-仓库即 Skill 包，只包含源码与脚本，不附带二进制。运行时仅依赖 Python 标准库；
-`.doc` 转换与目录页码刷新需要本机安装 WPS 或 Microsoft Word（缺失时仍可生成 docx）。
+仓库即 Skill 包，只包含源码与脚本，不附带二进制。核心构建仅依赖 Python 标准库；
+可选依赖 `pywin32`（仅 Windows，`pip install pywin32`）用于通过 COM 调用本机
+WPS 或 Microsoft Word 做 `.doc` 转换与目录页码刷新（缺失时仍可生成 docx）。
 
 ## 目录结构
 

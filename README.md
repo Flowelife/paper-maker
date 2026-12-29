@@ -6,8 +6,6 @@
 字体字号、标题编号、三线表、OMML 公式、分节页码、目录域全部由程序写入，
 正文输入只描述结构——**不要手工改 Word 格式**，改输入后重新构建即可。
 
-![示例](assets/demo.png)
-
 ## 特性
 
 - **两种输入**：结构化 JSON，或 Markdown 初稿（`md2json` 解析后走同一构建管线）。
@@ -22,9 +20,23 @@
 - **封面**：内置默认封面模板（占位符版，无个人信息），也支持把一份成稿的封面
   （含页眉图片）完整复制到另一份文档，兼容 `.doc`。
 
-运行时仅依赖 Python 标准库（建议 Python 3.10+），无需安装第三方包；
-`.doc` 转换与目录页码刷新需要本机安装 WPS 或 Microsoft Word，
-缺失时仍可生成 docx。
+## 依赖
+
+核心构建仅依赖 Python 标准库（建议 Python 3.10+），无需安装第三方包。
+
+可选依赖（仅 Windows）：
+
+| 包 | 用途 |
+| --- | --- |
+| `pywin32` | 通过 COM 调用本机 WPS（`KWPS.Application`）或 Microsoft Word（`Word.Application`），实现目录/域刷新、PDF 导出与 `.doc` ↔ `.docx` 转换 |
+
+```bash
+pip install pywin32
+```
+
+`pywin32` 只是调用入口，还需要本机实际安装 WPS 或 Microsoft Word。
+未安装 `pywin32` 或没有 WPS/Word 时，`build` 仍可生成 docx，
+目录页码会在用 WPS/Word 打开文档时更新；但 `finalize` 与 `.doc` 转换不可用。
 
 ## 快速开始
 
