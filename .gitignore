@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Build & packaging outputs
+build/
+dist/
+paper-maker.zip
+.work/
+
+# Generated documents & Office lock/temp files
+out/
+*.tmp
+~$*
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
