@@ -9,8 +9,9 @@ description: 由结构化 JSON（或 Markdown 初稿）生成符合课程模板�
 分节页码、目录域全部由程序写入，正文内容只描述结构。**不要手工改 Word 格式**，
 改输入后用本工具重建。
 
-仓库即 Skill 包，只包含源码与脚本，不附带二进制。运行时仅依赖 Python 标准库；
-`.doc` 转换与目录页码刷新需要本机安装 WPS 或 Microsoft Word（缺失时仍可生成 docx）。
+仓库即 Skill 包，只包含源码与脚本，不附带二进制。核心构建仅依赖 Python 标准库；
+可选依赖 `pywin32`（仅 Windows，`pip install pywin32`）用于通过 COM 调用本机
+WPS 或 Microsoft Word 做 `.doc` 转换与目录页码刷新（缺失时仍可生成 docx）。
 
 ## 目录结构
 
@@ -74,7 +75,7 @@ python scripts/papermaker.py inspect out/论文.docx
 一级标题黑体小二居中分页，二级/三级黑体小三/四号，四级宋体小四（不加粗）首行缩进；正文
 宋体 + Times New Roman 小四、首行缩进 2 字符、行距 1.3；图表标题与表内文字五号，表格
 单元格与表头一致居中；三线表上下 1.5 磅、表头下 0.75 磅、宽度等于版心、表下空一行；
-公式为 OMML 标准公式对象，右端 `（章-序）` 编号；页眉默认 `《{course}》 论文`，可用
+公式为 OMML 标准公式对象，右端 `（章-序）` 编号；代码块为四边单线边框的带框文本框，宽等于版心、框内等宽逐行保留；页眉默认 `《{course}》 论文`，可用
 `meta.header`（支持 `{course}`/`{title}`）自定义；封面与目录使用空白页眉页脚；
 摘要页码 I、II，正文页码 1、2、3；目录为 `TOC \o "1-3" \h \u` 域并在打开时更新。
 详见 `references/format-spec.md`。
